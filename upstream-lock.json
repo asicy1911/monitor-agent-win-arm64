@@ -10,13 +10,13 @@
     "repo": "monitor-probe/agent",
     "branch": "main",
     "version": "1.2.4",
-    "commit": "d6f1f498d3c98b68a4794b736a65c2c334fd488a",
+    "commit": "4fcf86b61ff88a2e7b1a0a60778c9f36a603b300",
     "mode": "observe"
   },
   "hub": {
     "repo": "monitor-probe/monitor",
     "branch": "main",
-    "commit": "2840c7b07735771b043c5a824c31e6eb435d0f56",
+    "commit": "c08d61fa46315cae33711016bbed194c213ba8f9",
     "mode": "observe"
   }
 }

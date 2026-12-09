@@ -1,21 +1,29 @@
 # Upstream status
 
-Baseline checked on 2026-11-17.
+Windows changes are merged into a candidate branch and tested before a PR is opened.
+Official Linux agent and Hub commits are tracked for manual protocol review.
 
-| Source | Baseline | Handling |
+| Source | Latest observed commit | Handling |
 | --- | --- | --- |
-| [Yeqingky/monitor-agent-win](https://github.com/Yeqingky/monitor-agent-win) | 1.2.3 / eb0d281d24be | Full Windows source and history retained |
-| [monitor-probe/agent](https://github.com/monitor-probe/agent) | 1.2.4 / d6f1f498d3c9 | Protocol reference; Linux collection code is not copied |
-| [monitor-probe/monitor](https://github.com/monitor-probe/monitor) | 2840c7b07735 | Current hello/report/ping.tasks/ping.result protocol checked |
+| [Yeqingky/monitor-agent-win](https://github.com/Yeqingky/monitor-agent-win) | [571e457dfea7](https://github.com/Yeqingky/monitor-agent-win/commit/571e457dfea7353dcecb1a7f12f3d41c1a3fe27b) | merge blocked: resolve conflicts |
+| [monitor-probe/agent](https://github.com/monitor-probe/agent) | [4fcf86b61ff8](https://github.com/monitor-probe/agent/commit/4fcf86b61ff88a2e7b1a0a60778c9f36a603b300) | tracking only; review protocol changes |
+| [monitor-probe/monitor](https://github.com/monitor-probe/monitor) | [c08d61fa4631](https://github.com/monitor-probe/monitor/commit/c08d61fa46315cae33711016bbed194c213ba8f9) | tracking only; review protocol changes |
 
-The binary reports version 1.2.3, matching the Windows upstream base.
-The ARM64 adaptation is identified by the repository commit in BUILD-INFO.json.
+## Changes in this check
 
-ARM64 changes are restricted to architecture-dependent virtualization detection.
-Unrecognised firmware can report virt=none; this does not stop collection or reporting.
-No live connection to the user's Oracle instance or Hub has been performed.
+- [Yeqingky/monitor-agent-win: compare](https://github.com/Yeqingky/monitor-agent-win/compare/eb0d281d24be163e818c1905a0ba7a08c4b5e353...571e457dfea7353dcecb1a7f12f3d41c1a3fe27b)
+- [monitor-probe/agent: compare](https://github.com/monitor-probe/agent/compare/d6f1f498d3c98b68a4794b736a65c2c334fd488a...4fcf86b61ff88a2e7b1a0a60778c9f36a603b300)
+- [monitor-probe/monitor: compare](https://github.com/monitor-probe/monitor/compare/2840c7b07735771b043c5a824c31e6eb435d0f56...c08d61fa46315cae33711016bbed194c213ba8f9)
 
-Sync upstream checks the three main branches daily, prepares a real merge for
-Windows changes, runs CI on the exact candidate, then opens a PR.
-Linux agent and Hub changes are tracked for manual review; observing them is not
-a claim that all future protocol changes are compatible.
+## Windows merge conflicts
+
+Source changes were aborted. This is a draft tracking PR; do not merge it as an agent upgrade.
+
+- `README.md`
+
+Download conflicts.patch from the upstream-candidate workflow artifact,
+or merge the Windows commit locally and resolve it before building.
+
+ARM64 remains aarch64-pc-windows-msvc; retain the conditional CPUID handling.
+The candidate runs the same ARM64, x64 MSVC and x64 GNU checks as normal CI.
+Merging an observation-only update does not mean the Linux changes have been ported.
